@@ -1,12 +1,13 @@
-# network
+# Liste de tâches et erreurs réseau
 
-A new Flutter project created with FlutLab - [https://flutlab.io](https://flutlab.io/editor/0a5e5f09-4bf4-4861-8aee-211614bd1c82)
+Cette application de cours permet de cocher ou de supprimer une tâche dans Flutter et transmet la modification à une API.
 
-For help getting started with Flutter, view our
-https://flutter.dev/docs, which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Ce que j’ai appris
 
-## Getting Started: FlutLab - Flutter Online IDE
+J’ai appris à conserver l’état précédent avant de modifier l’écran. Si la requête échoue, je peux rétablir la valeur de la case ou réinsérer la tâche dans la liste.
 
-- How to use FlutLab? Please, view our https://flutlab.io/docs
-- Join the discussion and conversation on https://flutlab.io/residents
+## Deux cas dans le code
+
+Dans [lib/main.dart](lib/main.dart), la mise à jour par `PATCH` mémorise la valeur précédente de la case. La suppression par `DELETE` garde une copie de la tâche afin de la réajouter à la liste en cas d’erreur.
+
+Pour essayer l’application, choisir une API de test dans `lib/main.dart` et utiliser des tâches fictives. Avec le SDK Flutter et un appareil ou un émulateur, lancer `flutter pub get` puis `flutter run`.
