@@ -1,0 +1,22 @@
+name: CI · Quality & Security
+run-name: Quality & Security · ${{ github.event_name }} · ${{ github.event.repository.name }}
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  push:
+    branches: ['master']
+  workflow_dispatch:
+  merge_group:
+    types: [checks_requested]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    if: github.event.repository.visibility == 'public'
+    name: CI
+    uses: Haykes/engineering-ci/.github/workflows/quality.yml@89a9924b7ae90d10a69ac0c064e79c3621470ee4
